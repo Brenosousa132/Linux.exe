@@ -24,10 +24,11 @@ func _process(delta: float) -> void:
 		$caixa_senha.visible = not $caixa_senha.visible
 		tela = not tela
 		while true:
-			$Sprite2D.position += Vector2(0,-1)
+			$container/ft_usu.position += Vector2(0,-1)
 			texto.modulate.a += 0.1
-			$Sprite2D.modulate.a -= 0.01
+			$container/ft_usu.modulate.a -= 0.01
+			$container/msg_bvu.modulate.a -= 0.1
 			await get_tree().create_timer(0.01).timeout
 			texto.position += Vector2(0,-0.5)
-			if $Sprite2D.position == Vector2(574,310):
+			if $container/ft_usu.position == Vector2(0,-20):
 				break

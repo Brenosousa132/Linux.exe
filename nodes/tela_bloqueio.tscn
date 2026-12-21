@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cdx6i8worvk76"]
+
+[ext_resource type="Script" uid="uid://dlbnw0wq0t5bo" path="res://scripts/tela_principal.gd" id="1_f0fn8"]
+[ext_resource type="Texture2D" uid="uid://e0k17rvtbpg8" path="res://imagens/icon.svg" id="2_wicyx"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_f0fn8"]
+
+[node name="Tela_de_bloqueio" type="Control" unique_id=246017774]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_f0fn8")
+
+[node name="container" type="VBoxContainer" parent="." unique_id=1734287482]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -83.0
+offset_top = -77.5
+offset_right = 83.0
+offset_bottom = 77.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Button" type="Button" parent="container" unique_id=1056540213]
+visible = false
+layout_mode = 2
+text = "config"
+icon = SubResource("ViewportTexture_f0fn8")
+
+[node name="ft_usu" type="TextureRect" parent="container" unique_id=452714622]
+layout_mode = 2
+offset_transform_enabled = true
+texture = ExtResource("2_wicyx")
+stretch_mode = 3
+
+[node name="msg_bvu" type="Label" parent="container" unique_id=1146448010]
+layout_mode = 2
+size_flags_vertical = 8
+text = "BEM VINDO USUÁRIO"
+
+[node name="caixa_senha" type="LineEdit" parent="." unique_id=523940964]
+visible = false
+modulate = Color(0.92156863, 0.92156863, 0.92156863, 0)
+layout_mode = 0
+offset_left = -83.0
+offset_top = 81.5
+offset_right = 83.0
+offset_bottom = 112.5
+offset_transform_enabled = true
+
+[node name="mensagem" type="Label" parent="." unique_id=109280650]
+visible = false
+layout_mode = 0
+offset_left = -83.0
+offset_top = 101.0
+offset_right = 83.0
+offset_bottom = 124.0
+size_flags_vertical = 8
+offset_transform_enabled = true
+text = "Senha incorreta"
+horizontal_alignment = 1
+vertical_alignment = 3
