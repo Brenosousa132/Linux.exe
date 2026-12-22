@@ -1,10 +1,38 @@
-[gd_scene format=3 uid="uid://cmobpg0n75qvn"]
+[gd_scene format=3 uid="uid://do5sta3ey4520"]
 
 [ext_resource type="Texture2D" uid="uid://b3m4u6exccdng" path="res://imagens/Tela_fundo.png" id="1_vnv5f"]
 [ext_resource type="Texture2D" uid="uid://l2ac5e2gpv4l" path="res://imagens/icone_aleatorio.png" id="2_duxwf"]
-[ext_resource type="Script" uid="uid://c0u08ku3vvpxe" path="res://arquivos/imagem_png.gd" id="3_8vikn"]
+[ext_resource type="Script" uid="uid://p23cg2ginaut" path="res://scripts/imagem_png.gd" id="3_8vikn"]
 [ext_resource type="Script" uid="uid://d1puinxkh8ehs" path="res://scripts/x.gd" id="4_11tdj"]
 [ext_resource type="Script" uid="uid://mmsl3m3r1u43" path="res://scripts/desligar.gd" id="5_qxlkk"]
+[ext_resource type="PackedScene" uid="uid://bv02nlr6ab8h1" path="res://nodes/terminal.tscn" id="6_p2wb1"]
+
+[sub_resource type="GDScript" id="GDScript_5acwt"]
+script/source = "extends Control
+
+@onready var terminal = $Terminal
+@onready var imagem = $imagem_png/imagem
+
+@onready var btn_terminal = $terminal
+@onready var btn_imagem = $imagem_png
+
+# Tornar as janelas visíveis
+func abrir_janela(janela: Control) -> void:
+	janela.visible = not janela.visible
+
+
+func _ready() -> void:
+	btn_terminal.gui_input.connect(func(event): ao_clicar_icone(event,terminal))
+	btn_imagem.gui_input.connect(func(event): ao_clicar_icone(event,imagem))
+	
+	
+	
+func ao_clicar_icone(event: InputEvent, janela: Control):
+	if event is InputEventMouseButton:
+		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed and event.double_click:
+			abrir_janela(janela)
+			
+"
 
 [node name="Tela_principal" type="Control" unique_id=1478355188]
 layout_mode = 3
@@ -13,6 +41,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+script = SubResource("GDScript_5acwt")
 
 [node name="tela_fundo" type="TextureRect" parent="." unique_id=220637656]
 modulate = Color(1, 1, 1, 0.40784314)
@@ -33,7 +62,7 @@ offset_top = 163.0
 offset_right = 102.0
 offset_bottom = 243.0
 offset_transform_enabled = true
-text = "texto"
+text = "imagem"
 icon = ExtResource("2_duxwf")
 flat = true
 icon_alignment = 1
@@ -50,7 +79,7 @@ offset_right = 830.0
 offset_bottom = 465.0
 texture = ExtResource("2_duxwf")
 
-[node name="X" type="Button" parent="imagem_png/imagem" unique_id=908049609]
+[node name="X_imagem" type="Button" parent="imagem_png/imagem" unique_id=908049609]
 layout_mode = 0
 offset_left = 625.0
 offset_top = 9.0
@@ -68,6 +97,35 @@ offset_bottom = 60.0
 text = "desligar"
 script = ExtResource("5_qxlkk")
 
-[connection signal="gui_input" from="imagem_png" to="imagem_png" method="_on_gui_input"]
-[connection signal="pressed" from="imagem_png/imagem/X" to="imagem_png" method="_on_x_pressed"]
+[node name="terminal" type="Button" parent="." unique_id=1742263599]
+layout_mode = 0
+offset_left = 47.0
+offset_top = 330.0
+offset_right = 124.0
+offset_bottom = 361.0
+text = "Terminal"
+
+[node name="Terminal" parent="." unique_id=1170215228 instance=ExtResource("6_p2wb1")]
+visible = false
+z_index = 2
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -360.0
+offset_top = -222.5
+offset_right = 360.0
+offset_bottom = 222.5
+
+[node name="X_terminal" type="Button" parent="Terminal" unique_id=343906713]
+custom_maximum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "X"
+
+[connection signal="pressed" from="imagem_png/imagem/X_imagem" to="imagem_png" method="_on_x_pressed"]
 [connection signal="pressed" from="desligar" to="desligar" method="_on_pressed"]
+[connection signal="pressed" from="Terminal/X_terminal" to="Terminal" method="_on_x_terminal_pressed"]

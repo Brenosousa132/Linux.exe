@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cdx6i8worvk76"]
 
-[ext_resource type="Script" uid="uid://dlbnw0wq0t5bo" path="res://scripts/tela_principal.gd" id="1_f0fn8"]
+[ext_resource type="Script" uid="uid://bcqikftr31gxk" path="res://scripts/tela_bloqueio.gd" id="1_0rvh4"]
 [ext_resource type="Texture2D" uid="uid://e0k17rvtbpg8" path="res://imagens/icon.svg" id="2_wicyx"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_f0fn8"]
@@ -14,7 +14,7 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_f0fn8")
+script = ExtResource("1_0rvh4")
 
 [node name="container" type="VBoxContainer" parent="." unique_id=1734287482]
 layout_mode = 1
@@ -69,3 +69,5 @@ offset_transform_enabled = true
 text = "Senha incorreta"
 horizontal_alignment = 1
 vertical_alignment = 3
+
+[connection signal="text_submitted" from="caixa_senha" to="." method="_on_caixa_senha_text_submitted"]

@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://bv02nlr6ab8h1"]
+
+[ext_resource type="Script" uid="uid://ehd5wbjt3fu1" path="res://scripts/terminal.gd" id="1_nl4ja"]
+
+[node name="Terminal" type="PanelContainer" unique_id=1170215228 node_paths=PackedStringArray("historico", "mensagem")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_nl4ja")
+historico = NodePath("VBoxContainer/historico")
+mensagem = NodePath("VBoxContainer/mensagem")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1502240037]
+z_index = 1
+custom_minimum_size = Vector2(720, 440)
+layout_mode = 2
+
+[node name="historico" type="RichTextLabel" parent="VBoxContainer" unique_id=1269644787]
+custom_minimum_size = Vector2(30, 410)
+layout_mode = 2
+size_flags_vertical = 3
+bbcode_enabled = true
+scroll_following = true
+
+[node name="mensagem" type="LineEdit" parent="VBoxContainer" unique_id=1985472742]
+layout_mode = 2
+placeholder_text = ">. Digite seu comando"
+keep_editing_on_text_submit = true
+
+[connection signal="text_submitted" from="VBoxContainer/mensagem" to="." method="mensagem_enviada"]
