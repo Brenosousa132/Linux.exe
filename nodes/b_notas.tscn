@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://nbrhp30aokqa"]
+
+[ext_resource type="Script" uid="uid://crfuu5dsqmy38" path="res://scripts/b_notas.gd" id="1_wbysg"]
+
+[node name="B_notas" type="PanelContainer" unique_id=1290451831]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_wbysg")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=293923857]
+layout_mode = 2
+theme_override_constants/separation = 30
+alignment = 2
+
+[node name="texto" type="TextEdit" parent="HBoxContainer" unique_id=490693750]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+placeholder_text = "Digite sua nota."
+
+[node name="salvar" type="Button" parent="HBoxContainer" unique_id=886490]
+custom_minimum_size = Vector2(100, 50)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+text = "Salvar"
+
+[node name="X" type="Button" parent="HBoxContainer" unique_id=1211653629]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "X"
+
+[connection signal="pressed" from="HBoxContainer/X" to="." method="_on_x_pressed"]

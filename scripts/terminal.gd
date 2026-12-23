@@ -22,7 +22,7 @@ clear: limpar histórico;")
 
 		"ls":
 			escrever(PROMPT + texto_bruto)
-			escrever("[color=white]diretório vazio ")
+			escrever("Diário.txt")
 		"clear":
 			historico.clear()
 			mensagem.clear()
