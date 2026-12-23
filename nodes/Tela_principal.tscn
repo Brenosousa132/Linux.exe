@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://mmsl3m3r1u43" path="res://scripts/desligar.gd" id="5_qxlkk"]
 [ext_resource type="PackedScene" uid="uid://bv02nlr6ab8h1" path="res://nodes/terminal.tscn" id="6_p2wb1"]
 [ext_resource type="PackedScene" uid="uid://y3ehxvia13oc" path="res://nodes/arquivos.tscn" id="7_7sgyk"]
+[ext_resource type="PackedScene" uid="uid://2tfp83csovck" path="res://nodes/chat.tscn" id="9_d2m3f"]
 
 [sub_resource type="GDScript" id="GDScript_5acwt"]
 script/source = "extends Control
@@ -16,10 +17,12 @@ script/source = "extends Control
 @onready var terminal = $Terminal
 @onready var imagem = $imagem_png/imagem
 @onready var arquivos = $arquivos
+@onready var chat = $Chat
 
 @onready var btn_terminal = $terminal
 @onready var btn_imagem = $imagem_png
 @onready var bt_arquivos = $bt_arquivos
+@onready var btn_mensagens = $btn_mensagens
 
 # Tornar as janelas visíveis
 func abrir_janela(janela: Control) -> void:
@@ -31,6 +34,7 @@ func _ready() -> void:
 	btn_imagem.gui_input.connect(func(event): ao_clicar_icone(event,imagem))
 	bt_arquivos.gui_input.connect(func(event): ao_clicar_icone(event,arquivos))
 	arquivos.arquivo_selecionado.connect(abrir_arquivo_txt)
+	btn_mensagens.gui_input.connect(func(event): ao_clicar_icone(event, chat))
 	
 	
 func ao_clicar_icone(event: InputEvent, janela: Control):
@@ -159,6 +163,18 @@ offset_left = -358.0
 offset_top = -220.0
 offset_right = 358.0
 offset_bottom = 220.0
+
+[node name="btn_mensagens" type="Button" parent="." unique_id=1094768780]
+layout_mode = 0
+offset_left = 26.0
+offset_top = 464.0
+offset_right = 162.0
+offset_bottom = 495.0
+text = "Chat mensagens"
+
+[node name="Chat" parent="." unique_id=1463810932 instance=ExtResource("9_d2m3f")]
+visible = false
+layout_mode = 1
 
 [connection signal="pressed" from="imagem_png/imagem/X_imagem" to="imagem_png" method="_on_x_pressed"]
 [connection signal="pressed" from="desligar" to="desligar" method="_on_pressed"]

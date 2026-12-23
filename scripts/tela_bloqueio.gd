@@ -3,9 +3,11 @@ extends Control
 var texto
 var senha :String = "1234"
 var tela = true 
+@onready var btn_esconder = $caixa_senha/esconder
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass
+	btn_esconder.pressed.connect(func(): $caixa_senha.secret = not $caixa_senha.secret)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

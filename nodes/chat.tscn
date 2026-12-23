@@ -1,0 +1,72 @@
+[gd_scene format=3 uid="uid://2tfp83csovck"]
+
+[ext_resource type="Script" uid="uid://do5oiayjxrq05" path="res://scripts/chat.gd" id="1_pl0ya"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n478d"]
+font_size = 30
+
+[node name="Chat" type="PanelContainer" unique_id=1463810932]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+script = ExtResource("1_pl0ya")
+
+[node name="hbox" type="HBoxContainer" parent="." unique_id=2120795918]
+layout_mode = 2
+
+[node name="vbox" type="VBoxContainer" parent="hbox" unique_id=566813894]
+custom_minimum_size = Vector2(200, 620)
+custom_maximum_size = Vector2(-1, 620)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+theme_override_constants/separation = 40
+
+[node name="lista_contatos" type="Label" parent="hbox/vbox" unique_id=1085978292]
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 0
+text = "Contatos"
+label_settings = SubResource("LabelSettings_n478d")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="hbox/vbox" unique_id=226893637]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 10
+
+[node name="amigo" type="Button" parent="hbox/vbox/VBoxContainer" unique_id=797832319]
+layout_mode = 2
+text = "Amigo"
+
+[node name="descocnhecido" type="Button" parent="hbox/vbox/VBoxContainer" unique_id=333547901]
+layout_mode = 2
+text = "desconhecido"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="hbox" unique_id=157223932]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+
+[node name="texto_msm" type="RichTextLabel" parent="hbox/VBoxContainer" unique_id=2122314810]
+custom_minimum_size = Vector2(900, 550)
+custom_maximum_size = Vector2(-1, 620)
+layout_mode = 2
+size_flags_horizontal = 6
+size_flags_vertical = 6
+
+[node name="digitando" type="LineEdit" parent="hbox/VBoxContainer" unique_id=38344209]
+layout_mode = 2
+size_flags_vertical = 4
+placeholder_text = "Escreva Sua Mensagem..."
+
+[node name="x" type="Button" parent="." unique_id=811837256]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "X"
+
+[connection signal="pressed" from="x" to="." method="_on_x_pressed"]
