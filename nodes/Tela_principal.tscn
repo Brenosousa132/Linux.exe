@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://bv02nlr6ab8h1" path="res://nodes/terminal.tscn" id="6_p2wb1"]
 [ext_resource type="PackedScene" uid="uid://y3ehxvia13oc" path="res://nodes/arquivos.tscn" id="7_7sgyk"]
 [ext_resource type="PackedScene" uid="uid://2tfp83csovck" path="res://nodes/chat.tscn" id="9_d2m3f"]
+[ext_resource type="PackedScene" uid="uid://bbjnqbaj7a1fb" path="res://nodes/webniverse.tscn" id="10_0k3ee"]
 
 [sub_resource type="GDScript" id="GDScript_5acwt"]
 script/source = "extends Control
@@ -18,11 +19,13 @@ script/source = "extends Control
 @onready var imagem = $imagem_png/imagem
 @onready var arquivos = $arquivos
 @onready var chat = $Chat
+@onready var webniverse = $Webniverse
 
 @onready var btn_terminal = $terminal
 @onready var btn_imagem = $imagem_png
 @onready var bt_arquivos = $bt_arquivos
 @onready var btn_mensagens = $btn_mensagens
+@onready var btn_webniverse = $btn_webniverse
 
 # Tornar as janelas visíveis
 func abrir_janela(janela: Control) -> void:
@@ -35,6 +38,7 @@ func _ready() -> void:
 	bt_arquivos.gui_input.connect(func(event): ao_clicar_icone(event,arquivos))
 	arquivos.arquivo_selecionado.connect(abrir_arquivo_txt)
 	btn_mensagens.gui_input.connect(func(event): ao_clicar_icone(event, chat))
+	btn_webniverse.gui_input.connect(func(event): ao_clicar_icone(event,webniverse))
 	
 	
 func ao_clicar_icone(event: InputEvent, janela: Control):
@@ -74,10 +78,10 @@ expand_mode = 3
 [node name="imagem_png" type="Button" parent="." unique_id=806211871]
 custom_maximum_size = Vector2(100, 200)
 layout_mode = 0
-offset_left = 42.0
-offset_top = 163.0
-offset_right = 102.0
-offset_bottom = 243.0
+offset_left = 55.0
+offset_top = 81.0
+offset_right = 126.0
+offset_bottom = 161.0
 offset_transform_enabled = true
 text = "imagem"
 icon = ExtResource("2_duxwf")
@@ -116,10 +120,10 @@ script = ExtResource("5_qxlkk")
 
 [node name="terminal" type="Button" parent="." unique_id=1742263599]
 layout_mode = 0
-offset_left = 47.0
-offset_top = 330.0
-offset_right = 124.0
-offset_bottom = 361.0
+offset_left = 41.0
+offset_top = 211.0
+offset_right = 118.0
+offset_bottom = 242.0
 text = "Terminal"
 
 [node name="Terminal" parent="." unique_id=1170215228 instance=ExtResource("6_p2wb1")]
@@ -145,10 +149,10 @@ text = "X"
 
 [node name="bt_arquivos" type="Button" parent="." unique_id=850139994]
 layout_mode = 0
-offset_left = 50.0
-offset_top = 413.0
-offset_right = 127.0
-offset_bottom = 444.0
+offset_left = 40.0
+offset_top = 289.0
+offset_right = 117.0
+offset_bottom = 320.0
 text = "Arquivos"
 
 [node name="arquivos" parent="." unique_id=550057482 instance=ExtResource("7_7sgyk")]
@@ -166,13 +170,25 @@ offset_bottom = 220.0
 
 [node name="btn_mensagens" type="Button" parent="." unique_id=1094768780]
 layout_mode = 0
-offset_left = 26.0
-offset_top = 464.0
-offset_right = 162.0
-offset_bottom = 495.0
+offset_left = 23.0
+offset_top = 389.0
+offset_right = 159.0
+offset_bottom = 420.0
 text = "Chat mensagens"
 
 [node name="Chat" parent="." unique_id=1463810932 instance=ExtResource("9_d2m3f")]
+visible = false
+layout_mode = 1
+
+[node name="btn_webniverse" type="Button" parent="." unique_id=2022885056]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 471.0
+offset_right = 134.0
+offset_bottom = 502.0
+text = "Webniverse"
+
+[node name="Webniverse" parent="." unique_id=1300291612 instance=ExtResource("10_0k3ee")]
 visible = false
 layout_mode = 1
 
