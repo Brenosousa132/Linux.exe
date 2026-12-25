@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://y3ehxvia13oc" path="res://nodes/arquivos.tscn" id="7_7sgyk"]
 [ext_resource type="PackedScene" uid="uid://2tfp83csovck" path="res://nodes/chat.tscn" id="9_d2m3f"]
 [ext_resource type="PackedScene" uid="uid://bbjnqbaj7a1fb" path="res://nodes/webniverse.tscn" id="10_0k3ee"]
+[ext_resource type="PackedScene" uid="uid://coma05uab4jis" path="res://nodes/app_games.tscn" id="11_56ijb"]
 
 [sub_resource type="GDScript" id="GDScript_5acwt"]
 script/source = "extends Control
@@ -20,12 +21,14 @@ script/source = "extends Control
 @onready var arquivos = $arquivos
 @onready var chat = $Chat
 @onready var webniverse = $Webniverse
+@onready var jogos = $App_games
 
 @onready var btn_terminal = $terminal
 @onready var btn_imagem = $imagem_png
 @onready var bt_arquivos = $bt_arquivos
 @onready var btn_mensagens = $btn_mensagens
 @onready var btn_webniverse = $btn_webniverse
+@onready var btn_jogos = $jogos
 
 # Tornar as janelas visíveis
 func abrir_janela(janela: Control) -> void:
@@ -39,6 +42,8 @@ func _ready() -> void:
 	arquivos.arquivo_selecionado.connect(abrir_arquivo_txt)
 	btn_mensagens.gui_input.connect(func(event): ao_clicar_icone(event, chat))
 	btn_webniverse.gui_input.connect(func(event): ao_clicar_icone(event,webniverse))
+	btn_jogos.gui_input.connect(func(event): ao_clicar_icone(event, jogos))
+	
 	
 	
 func ao_clicar_icone(event: InputEvent, janela: Control):
@@ -78,10 +83,10 @@ expand_mode = 3
 [node name="imagem_png" type="Button" parent="." unique_id=806211871]
 custom_maximum_size = Vector2(100, 200)
 layout_mode = 0
-offset_left = 55.0
-offset_top = 81.0
-offset_right = 126.0
-offset_bottom = 161.0
+offset_left = 48.0
+offset_top = 86.0
+offset_right = 119.0
+offset_bottom = 166.0
 offset_transform_enabled = true
 text = "imagem"
 icon = ExtResource("2_duxwf")
@@ -93,11 +98,11 @@ script = ExtResource("3_8vikn")
 
 [node name="imagem" type="TextureRect" parent="imagem_png" unique_id=43022529]
 visible = false
-layout_mode = 0
-offset_left = 219.0
-offset_top = -143.0
-offset_right = 830.0
-offset_bottom = 465.0
+layout_mode = 1
+offset_left = 182.0
+offset_top = -73.0
+offset_right = 793.0
+offset_bottom = 535.0
 texture = ExtResource("2_duxwf")
 
 [node name="X_imagem" type="Button" parent="imagem_png/imagem" unique_id=908049609]
@@ -178,6 +183,7 @@ text = "Chat mensagens"
 
 [node name="Chat" parent="." unique_id=1463810932 instance=ExtResource("9_d2m3f")]
 visible = false
+z_index = 2
 layout_mode = 1
 
 [node name="btn_webniverse" type="Button" parent="." unique_id=2022885056]
@@ -190,6 +196,21 @@ text = "Webniverse"
 
 [node name="Webniverse" parent="." unique_id=1300291612 instance=ExtResource("10_0k3ee")]
 visible = false
+z_index = 2
+layout_mode = 1
+
+[node name="jogos" type="Button" parent="." unique_id=1403791769]
+layout_mode = 0
+offset_left = 218.0
+offset_top = 105.0
+offset_right = 267.0
+offset_bottom = 136.0
+text = "Jogos
+"
+
+[node name="App_games" parent="." unique_id=1317153428 instance=ExtResource("11_56ijb")]
+visible = false
+z_index = 2
 layout_mode = 1
 
 [connection signal="pressed" from="imagem_png/imagem/X_imagem" to="imagem_png" method="_on_x_pressed"]
