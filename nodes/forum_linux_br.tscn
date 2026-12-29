@@ -1,0 +1,73 @@
+[gd_scene format=3 uid="uid://cserj7wcgu2bt"]
+
+[ext_resource type="Texture2D" uid="uid://e0k17rvtbpg8" path="res://imagens/icon.svg" id="1_20g0p"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n478d"]
+font_size = 22
+
+[sub_resource type="LabelSettings" id="LabelSettings_kpdlg"]
+font_size = 12
+
+[node name="Forum_LinuxBR" type="ScrollContainer" unique_id=1307152759]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="." unique_id=1887254803]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="VBoxContainer" type="HBoxContainer" parent="Control" unique_id=1955542995]
+custom_minimum_size = Vector2(800, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/VBoxContainer" unique_id=485098563]
+custom_minimum_size = Vector2(120, 600)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="TextureRect" type="TextureRect" parent="Control/VBoxContainer/VBoxContainer" unique_id=742482052]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("1_20g0p")
+expand_mode = 1
+
+[node name="nome" type="Label" parent="Control/VBoxContainer/VBoxContainer" unique_id=1232952762]
+layout_mode = 2
+text = "Brics123"
+label_settings = SubResource("LabelSettings_n478d")
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="Control/VBoxContainer/VBoxContainer" unique_id=631655258]
+layout_mode = 2
+text = "Online ha: 3 meses"
+label_settings = SubResource("LabelSettings_kpdlg")
+horizontal_alignment = 1
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control/VBoxContainer" unique_id=2130379476]
+custom_minimum_size = Vector2(700, 500)
+layout_mode = 2
+size_flags_vertical = 4
+text = "Galera, preciso de ajuda com uma coisa que está acontecendo comigo já faz um tempo. Ultimamente está aparecendo arquivos estranhos no meu computador, chamados READMEE.txt. Isso está estranho pois toda vez que eu tento apagar aparece uma cópia na mesma pasta que eu encontrei, então eu deicidi abrir e só encontrei algumas escritas estranhas, eu não entendi, então deixei quieto. Será que é um vírus? Não sei como apaga esses tipos de arquivos que no sai nem pelo terminal."
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="Control" unique_id=384820646]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -40.0
+offset_right = 20.0
+grow_horizontal = 2
+grow_vertical = 0

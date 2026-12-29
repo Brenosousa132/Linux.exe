@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dr4h1mj2fcagm" path="res://scripts/app_games.gd" id="1_ljwk6"]
 [ext_resource type="PackedScene" uid="uid://c4pab3aekgakp" path="res://nodes/jogo_memoria.tscn" id="2_bpj26"]
+[ext_resource type="PackedScene" uid="uid://s6wv6yaeowco" path="res://nodes/jogo_forca.tscn" id="3_bqsxy"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_n478d"]
 font_size = 40
@@ -14,6 +15,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_ljwk6")
 janela_mem = ExtResource("2_bpj26")
+janela_for = ExtResource("3_bqsxy")
 
 [node name="Label" type="Label" parent="." unique_id=731654152]
 layout_mode = 2
@@ -34,11 +36,11 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "JOGO DA MEMÓRIA"
 
-[node name="jogo 2" type="Button" parent="VBoxContainer" unique_id=426182641]
+[node name="Jogo_forca" type="Button" parent="VBoxContainer" unique_id=426182641]
 custom_minimum_size = Vector2(400, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-text = "JOGO 2"
+text = "JOGO DA FORCA"
 
 [node name="X" type="Button" parent="." unique_id=682970207]
 layout_mode = 2

@@ -2,7 +2,11 @@
 
 [ext_resource type="Script" uid="uid://dkwjkhmwmxcr" path="res://scripts/janela_texto.gd" id="1_sy3hk"]
 
+[sub_resource type="LabelSettings" id="LabelSettings_0uumy"]
+font_size = 30
+
 [node name="janela_texto" type="PanelContainer" unique_id=213505906]
+custom_minimum_size = Vector2(1140, 640)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -19,8 +23,9 @@ layout_mode = 2
 size_flags_vertical = 8
 
 [node name="texto" type="RichTextLabel" parent="VBoxContainer" unique_id=142034735]
+custom_minimum_size = Vector2(0, 580)
 layout_mode = 2
-size_flags_vertical = 3
+size_flags_vertical = 10
 
 [node name="HBoxContainer" type="HBoxContainer" parent="." unique_id=1893539097]
 custom_minimum_size = Vector2(0, 20)
@@ -30,6 +35,7 @@ size_flags_vertical = 0
 [node name="titulo" type="Label" parent="HBoxContainer" unique_id=1597965569]
 layout_mode = 2
 size_flags_horizontal = 6
+label_settings = SubResource("LabelSettings_0uumy")
 
 [node name="X" type="Button" parent="HBoxContainer" unique_id=1019698788]
 layout_mode = 2

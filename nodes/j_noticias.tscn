@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://5j3h4chn7r75"]
+
+[ext_resource type="Texture2D" uid="uid://b3m4u6exccdng" path="res://imagens/Tela_fundo.png" id="1_b8inh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n478d"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_n478d"]
+font_size = 40
+
+[sub_resource type="LabelSettings" id="LabelSettings_kpdlg"]
+font_size = 30
+
+[node name="J_noticias" type="PanelContainer" unique_id=855797996]
+custom_maximum_size = Vector2(-1, 580)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_n478d")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1253177698]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+size_flags_vertical = 0
+color = Color(0.829789, 0.36994857, 0.35201675, 1)
+
+[node name="Label" type="Label" parent="ColorRect" unique_id=1767645066]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
+text = "Últimas Notícias"
+label_settings = SubResource("LabelSettings_n478d")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=468009803]
+custom_minimum_size = Vector2(0, 520)
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="TextureRect" type="TextureRect" parent="VBoxContainer" unique_id=661809269]
+custom_minimum_size = Vector2(1000, 50)
+custom_maximum_size = Vector2(1000, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+texture = ExtResource("1_b8inh")
+expand_mode = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=2083206638]
+layout_mode = 2
+text = "ALERTA DE INVASÃO:"
+label_settings = SubResource("LabelSettings_kpdlg")
+
+[node name="RichTextLabel" type="RichTextLabel" parent="VBoxContainer" unique_id=1690432919]
+custom_minimum_size = Vector2(0, 400)
+layout_mode = 2
+text = "Informamos Para os usuários de linux que há uma série de invasões aos computadores com esse sistema operacional. O que parece ser uma invasão de hackers estão assustando as pessoas nesses últimos dias.
+
+Relatos afirmam não terem consumido nenhum conteúdo ou acessado algum site que pudesse gerar essa invasão. Investigadores da cybersegurança estão tentando descobrir a causa dessa infestação.
+
+O mais estranho é como eles invadem os computadores dessas pessoas:
+-> Primeiro, aparecem arquivos .txt com mensagens que não parecem fazer sentido. É impossivel, segundo relatos, excluir esse arquivo apenas colocando-o na lixeira e esvaziando.
+-> Caso tenha aberto ou jogado na lixeira, você terá exatos 1 dia para levar a uma assistencia técnica para trocar a CPU, caso contrário ele terá acesso ao sistema como ADM.
+
+Fizemos alguns testes com alguns computadores com o sistema Linux, depois de um tempo o suposto arquivo apareceu na pasta onde geralmente ficam os documentos. Um dos voluntários que foi submetido ao teste apresentou um comportamente anormal após abrir o arquivo. Tempo depois encontramo-o sem vida em frente ao computador com um arquivo .txt com a seguinte mensagem
+
+\"Obrigado por aceitar\""

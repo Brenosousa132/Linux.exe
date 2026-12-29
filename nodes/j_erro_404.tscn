@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://bdokfeedaic5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_l3n4s"]
+bg_color = Color(0, 0.3019608, 0.49411765, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_n478d"]
+font_size = 50
+outline_size = 5
+outline_color = Color(0, 0, 1, 1)
+
+[node name="J_erro404" type="PanelContainer" unique_id=1499419715]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_l3n4s")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1408088670]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="erro" type="Label" parent="VBoxContainer" unique_id=1067666223]
+layout_mode = 2
+text = "ERRO 404"
+label_settings = SubResource("LabelSettings_n478d")
+horizontal_alignment = 1
+
+[node name="Label" type="Label" parent="VBoxContainer" unique_id=1597437311]
+layout_mode = 2
+text = "Ocorreu um erro ao tentar entrar na página
+Verifique as possíveis causas:"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="VBoxContainer" unique_id=38842984]
+custom_maximum_size = Vector2(500, -1)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "
+-> Falha na conexão da internet.
+-> O site pesquisado está fora do ar.
+-> Você não tem permissão ou foi banido do site.
+-> Saia agora, ele está aqui"
+autowrap_mode = 1

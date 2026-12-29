@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://do5sta3ey4520"]
 
-[ext_resource type="PackedScene" uid="uid://ph46xkmmrjia" path="res://nodes/janela_texto.tscn" id="1_nypgg"]
+[ext_resource type="PackedScene" uid="uid://ph46xkmmrjia" path="res://nodes/janela_texto.tscn" id="1_56ijb"]
 [ext_resource type="Texture2D" uid="uid://b3m4u6exccdng" path="res://imagens/Tela_fundo.png" id="1_vnv5f"]
 [ext_resource type="Texture2D" uid="uid://l2ac5e2gpv4l" path="res://imagens/icone_aleatorio.png" id="2_duxwf"]
 [ext_resource type="Script" uid="uid://p23cg2ginaut" path="res://scripts/imagem_png.gd" id="3_8vikn"]
@@ -29,33 +29,36 @@ script/source = "extends Control
 @onready var btn_mensagens = $btn_mensagens
 @onready var btn_webniverse = $btn_webniverse
 @onready var btn_jogos = $jogos
+@onready var btns_arquivos = $arquivos/HBoxContainer2/BoxContainer
 
 # Tornar as janelas visíveis
 func abrir_janela(janela: Control) -> void:
-	janela.visible = not janela.visible
+	janela.visible = true
 
 
 func _ready() -> void:
 	btn_terminal.gui_input.connect(func(event): ao_clicar_icone(event,terminal))
 	btn_imagem.gui_input.connect(func(event): ao_clicar_icone(event,imagem))
 	bt_arquivos.gui_input.connect(func(event): ao_clicar_icone(event,arquivos))
-	arquivos.arquivo_selecionado.connect(abrir_arquivo_txt)
 	btn_mensagens.gui_input.connect(func(event): ao_clicar_icone(event, chat))
 	btn_webniverse.gui_input.connect(func(event): ao_clicar_icone(event,webniverse))
 	btn_jogos.gui_input.connect(func(event): ao_clicar_icone(event, jogos))
+	arquivos.arquivo_selecionado.connect(abrir_arquivo_txt)
+	
 	
 	
 	
 func ao_clicar_icone(event: InputEvent, janela: Control):
 	if event is InputEventMouseButton:
 		if event.button_index == MOUSE_BUTTON_LEFT and event.pressed and event.double_click:
+			await get_tree().create_timer(1).timeout
 			abrir_janela(janela)
 			
-
 func abrir_arquivo_txt(titulo: String, conteudo: String) -> void:
 	var nova_janela = cena_janela.instantiate()
 	self.add_child(nova_janela)
 	nova_janela.configurar(titulo, conteudo)
+
 			
 "
 
@@ -67,7 +70,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = SubResource("GDScript_5acwt")
-cena_janela = ExtResource("1_nypgg")
+cena_janela = ExtResource("1_56ijb")
 
 [node name="tela_fundo" type="TextureRect" parent="." unique_id=220637656]
 modulate = Color(1, 1, 1, 0.40784314)
@@ -79,6 +82,23 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("1_vnv5f")
 expand_mode = 3
+
+[node name="desligar" type="Button" parent="." unique_id=1117306269]
+layout_mode = 0
+offset_left = 1057.0
+offset_top = 29.0
+offset_right = 1126.0
+offset_bottom = 60.0
+text = "desligar"
+script = ExtResource("5_qxlkk")
+
+[node name="terminal" type="Button" parent="." unique_id=1742263599]
+layout_mode = 0
+offset_left = 41.0
+offset_top = 211.0
+offset_right = 118.0
+offset_bottom = 242.0
+text = "Terminal"
 
 [node name="imagem_png" type="Button" parent="." unique_id=806211871]
 custom_maximum_size = Vector2(100, 200)
@@ -114,26 +134,41 @@ offset_bottom = 40.0
 text = "X"
 script = ExtResource("4_11tdj")
 
-[node name="desligar" type="Button" parent="." unique_id=1117306269]
+[node name="bt_arquivos" type="Button" parent="." unique_id=850139994]
 layout_mode = 0
-offset_left = 1057.0
-offset_top = 29.0
-offset_right = 1126.0
-offset_bottom = 60.0
-text = "desligar"
-script = ExtResource("5_qxlkk")
+offset_left = 40.0
+offset_top = 289.0
+offset_right = 117.0
+offset_bottom = 320.0
+text = "Arquivos"
 
-[node name="terminal" type="Button" parent="." unique_id=1742263599]
+[node name="btn_mensagens" type="Button" parent="." unique_id=1094768780]
 layout_mode = 0
-offset_left = 41.0
-offset_top = 211.0
-offset_right = 118.0
-offset_bottom = 242.0
-text = "Terminal"
+offset_left = 23.0
+offset_top = 389.0
+offset_right = 159.0
+offset_bottom = 420.0
+text = "Chat mensagens"
+
+[node name="btn_webniverse" type="Button" parent="." unique_id=2022885056]
+layout_mode = 0
+offset_left = 35.0
+offset_top = 471.0
+offset_right = 134.0
+offset_bottom = 502.0
+text = "Webniverse"
+
+[node name="jogos" type="Button" parent="." unique_id=1403791769]
+layout_mode = 0
+offset_left = 218.0
+offset_top = 105.0
+offset_right = 267.0
+offset_bottom = 136.0
+text = "Jogos
+"
 
 [node name="Terminal" parent="." unique_id=1170215228 instance=ExtResource("6_p2wb1")]
 visible = false
-z_index = 2
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -152,14 +187,6 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "X"
 
-[node name="bt_arquivos" type="Button" parent="." unique_id=850139994]
-layout_mode = 0
-offset_left = 40.0
-offset_top = 289.0
-offset_right = 117.0
-offset_bottom = 320.0
-text = "Arquivos"
-
 [node name="arquivos" parent="." unique_id=550057482 instance=ExtResource("7_7sgyk")]
 visible = false
 layout_mode = 1
@@ -173,46 +200,21 @@ offset_top = -220.0
 offset_right = 358.0
 offset_bottom = 220.0
 
-[node name="btn_mensagens" type="Button" parent="." unique_id=1094768780]
-layout_mode = 0
-offset_left = 23.0
-offset_top = 389.0
-offset_right = 159.0
-offset_bottom = 420.0
-text = "Chat mensagens"
-
 [node name="Chat" parent="." unique_id=1463810932 instance=ExtResource("9_d2m3f")]
 visible = false
-z_index = 2
 layout_mode = 1
-
-[node name="btn_webniverse" type="Button" parent="." unique_id=2022885056]
-layout_mode = 0
-offset_left = 35.0
-offset_top = 471.0
-offset_right = 134.0
-offset_bottom = 502.0
-text = "Webniverse"
+mouse_force_pass_scroll_events = false
 
 [node name="Webniverse" parent="." unique_id=1300291612 instance=ExtResource("10_0k3ee")]
 visible = false
-z_index = 2
 layout_mode = 1
-
-[node name="jogos" type="Button" parent="." unique_id=1403791769]
-layout_mode = 0
-offset_left = 218.0
-offset_top = 105.0
-offset_right = 267.0
-offset_bottom = 136.0
-text = "Jogos
-"
 
 [node name="App_games" parent="." unique_id=1317153428 instance=ExtResource("11_56ijb")]
 visible = false
-z_index = 2
 layout_mode = 1
 
-[connection signal="pressed" from="imagem_png/imagem/X_imagem" to="imagem_png" method="_on_x_pressed"]
 [connection signal="pressed" from="desligar" to="desligar" method="_on_pressed"]
+[connection signal="pressed" from="imagem_png/imagem/X_imagem" to="imagem_png" method="_on_x_pressed"]
 [connection signal="pressed" from="Terminal/X_terminal" to="Terminal" method="_on_x_terminal_pressed"]
+
+[editable path="arquivos"]

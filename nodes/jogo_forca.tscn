@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://s6wv6yaeowco"]
+
+[ext_resource type="Script" uid="uid://dvpucsarhlcxo" path="res://scripts/jogo_forca.gd" id="1_tpvp2"]
+
+[node name="Jogo_forca" type="PanelContainer" unique_id=1693352103]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tpvp2")
+
+[node name="HBox" type="HBoxContainer" parent="." unique_id=1618815179]
+custom_minimum_size = Vector2(900, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 40
+
+[node name="REINICIAR" type="Button" parent="." unique_id=1886012462]
+custom_minimum_size = Vector2(100, 30)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+text = "REINICIAR"
+
+[node name="X" type="Button" parent="." unique_id=1194325292]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "X"

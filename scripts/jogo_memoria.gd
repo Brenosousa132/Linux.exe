@@ -7,10 +7,25 @@ var primeiro_btn: Button = null
 var segundo_btn: Button = null
 var acertos: Array[Button] = []
 
+var minhas_cartas: Array[Texture2D] = [
+	preload("res://imagens/gato.jpeg"),
+	preload("res://imagens/gato.jpeg"),
+	preload("res://imagens/icon.svg"),
+	preload("res://imagens/icon.svg"),
+	preload("res://imagens/icone_aleatorio.png"),
+	preload("res://imagens/icone_aleatorio.png"),
+	preload("res://imagens/SHYYTPOSTERS__ MENES - 🇧🇷🤠.jpeg"),
+	preload("res://imagens/SHYYTPOSTERS__ MENES - 🇧🇷🤠.jpeg"),
+	preload("res://imagens/Tela_fundo.png"),
+	preload("res://imagens/Tela_fundo.png")
+]
+
 # Conecta todos os botões da grade a função
 func _ready() -> void:
+	minhas_cartas.shuffle()
 	for botao in grade.get_children():
 		botao.pressed.connect(func(): ao_clicar_carta(botao))
+	embaralhar_cartas()
 	
 	btn_reiniciar.pressed.connect(func(): reiniciar_jogo(false))
 	X.pressed.connect(func(): reiniciar_jogo(true))
@@ -45,11 +60,8 @@ func conferir_vitoria(imagem1: TextureRect, imagem2: TextureRect) -> void:
 	for B in grade.get_children():
 			B.disabled = true
 	
-	var color1 = imagem1.modulate
-	var color2 = imagem2.modulate
-	
 	# Marcamos o par certo colocando-os em uma Array
-	if color1 == color2:
+	if imagem1.texture == imagem2.texture:
 		acertos.append(primeiro_btn)
 		acertos.append(segundo_btn)
 		
@@ -77,4 +89,12 @@ func reiniciar_jogo(x: bool) -> void:
 	
 	if x:
 		self.visible = false
+	embaralhar_cartas()
+
+func embaralhar_cartas() -> void:
+	minhas_cartas.shuffle()
+	var cont: int = 0
+	for botoes in grade.get_children():
+		botoes.get_node("Imagem").texture = minhas_cartas[cont]
+		cont += 1
 		

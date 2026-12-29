@@ -1,7 +1,9 @@
 [gd_scene format=3 uid="uid://bbjnqbaj7a1fb"]
 
 [ext_resource type="Script" uid="uid://b8isie5fwejnh" path="res://scripts/webniverse.gd" id="1_sassy"]
-[ext_resource type="PackedScene" uid="uid://du5n0mpw5nsw8" path="res://nodes/janela_pesquisa.tscn" id="2_7hwto"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8bday"]
+bg_color = Color(0, 0.14509805, 0.1764706, 1)
 
 [node name="Webniverse" type="PanelContainer" unique_id=1300291612]
 anchors_preset = 15
@@ -9,29 +11,38 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_8bday")
 script = ExtResource("1_sassy")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=465506506]
-custom_minimum_size = Vector2(500, 400)
+[node name="janela" type="Control" parent="." unique_id=526382654]
+custom_minimum_size = Vector2(1140, 580)
+custom_maximum_size = Vector2(1140, 600)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=465506506]
+custom_minimum_size = Vector2(500, 620)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+theme_override_constants/separation = 8
+
 [node name="barra_pesquisa" type="LineEdit" parent="VBoxContainer" unique_id=672145682]
-custom_minimum_size = Vector2(500, 0)
+custom_minimum_size = Vector2(900, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 4
 placeholder_text = "Pesquise aqui"
 
 [node name="res_possiveis" type="VBoxContainer" parent="VBoxContainer" unique_id=4071331]
-visible = false
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 
 [node name="resultado" type="Button" parent="VBoxContainer/res_possiveis" unique_id=904769961]
+visible = false
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 4
@@ -39,18 +50,15 @@ size_flags_vertical = 0
 text = "Notícias"
 
 [node name="resultado2" type="Button" parent="VBoxContainer/res_possiveis" unique_id=1908783722]
+visible = false
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 0
-text = "resultato 2"
+text = "Fórum LinuxBR"
 
 [node name="x" type="Button" parent="." unique_id=1876297096]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "X"
-
-[node name="Janela_pesquisa" parent="." unique_id=1034357799 instance=ExtResource("2_7hwto")]
-visible = false
-layout_mode = 2

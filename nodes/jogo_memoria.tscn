@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://c4pab3aekgakp"]
 
-[ext_resource type="Texture2D" uid="uid://e0k17rvtbpg8" path="res://imagens/icon.svg" id="1_6vcmq"]
 [ext_resource type="Script" uid="uid://4wyp8snee6tv" path="res://scripts/jogo_memoria.gd" id="1_xgec6"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_n478d"]
@@ -36,14 +35,12 @@ layout_mode = 2
 
 [node name="Imagem" type="TextureRect" parent="GridContainer/B1" unique_id=413003873]
 visible = false
-modulate = Color(1, 1, 0, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_6vcmq")
 expand_mode = 1
 
 [node name="B2" type="Button" parent="GridContainer" unique_id=1987443864]
@@ -52,14 +49,12 @@ layout_mode = 2
 
 [node name="Imagem" type="TextureRect" parent="GridContainer/B2" unique_id=102933170]
 visible = false
-modulate = Color(1, 0, 1, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_6vcmq")
 expand_mode = 1
 
 [node name="B3" type="Button" parent="GridContainer" unique_id=1451883791]
@@ -68,14 +63,12 @@ layout_mode = 2
 
 [node name="Imagem" type="TextureRect" parent="GridContainer/B3" unique_id=900965199]
 visible = false
-modulate = Color(1, 0, 0, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_6vcmq")
 expand_mode = 1
 
 [node name="B4" type="Button" parent="GridContainer" unique_id=401287322]
@@ -84,14 +77,12 @@ layout_mode = 2
 
 [node name="Imagem" type="TextureRect" parent="GridContainer/B4" unique_id=1496526942]
 visible = false
-modulate = Color(0, 0.74509805, 0, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_6vcmq")
 expand_mode = 1
 
 [node name="B5" type="Button" parent="GridContainer" unique_id=1813447775]
@@ -100,14 +91,12 @@ layout_mode = 2
 
 [node name="Imagem" type="TextureRect" parent="GridContainer/B5" unique_id=1636526854]
 visible = false
-modulate = Color(0, 0.74509805, 0, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_6vcmq")
 expand_mode = 1
 
 [node name="B6" type="Button" parent="GridContainer" unique_id=74124437]
@@ -116,14 +105,12 @@ layout_mode = 2
 
 [node name="Imagem" type="TextureRect" parent="GridContainer/B6" unique_id=1621806495]
 visible = false
-modulate = Color(1, 0, 0, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_6vcmq")
 expand_mode = 1
 
 [node name="B7" type="Button" parent="GridContainer" unique_id=1313242227]
@@ -132,14 +119,12 @@ layout_mode = 2
 
 [node name="Imagem" type="TextureRect" parent="GridContainer/B7" unique_id=1786856721]
 visible = false
-modulate = Color(0, 1, 1, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_6vcmq")
 expand_mode = 1
 
 [node name="B8" type="Button" parent="GridContainer" unique_id=17657325]
@@ -148,14 +133,12 @@ layout_mode = 2
 
 [node name="Imagem" type="TextureRect" parent="GridContainer/B8" unique_id=2073329375]
 visible = false
-modulate = Color(0, 1, 1, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_6vcmq")
 expand_mode = 1
 
 [node name="B9" type="Button" parent="GridContainer" unique_id=936042197]
@@ -164,14 +147,12 @@ layout_mode = 2
 
 [node name="Imagem" type="TextureRect" parent="GridContainer/B9" unique_id=1105313335]
 visible = false
-modulate = Color(1, 1, 0, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_6vcmq")
 expand_mode = 1
 
 [node name="B10" type="Button" parent="GridContainer" unique_id=640210207]
@@ -180,14 +161,12 @@ layout_mode = 2
 
 [node name="Imagem" type="TextureRect" parent="GridContainer/B10" unique_id=1514654501]
 visible = false
-modulate = Color(1, 0, 1, 1)
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-texture = ExtResource("1_6vcmq")
 expand_mode = 1
 
 [node name="reiniciar" type="Button" parent="." unique_id=1021705021]

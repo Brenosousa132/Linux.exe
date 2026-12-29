@@ -6,4 +6,5 @@ Caso queira testar o funcionamento do jogo, utilize apenas as seguintes pastas e
 imagens/
 nodes/
 scripts/
+arquivos/
 project.godot

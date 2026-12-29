@@ -5,8 +5,10 @@ extends PanelContainer
 @onready var conteudo_texto = $VBoxContainer/texto
 @onready var btn_fechar = $HBoxContainer/X
 
+
 func _ready() -> void:
 	btn_fechar.pressed.connect(queue_free)
+	
 
 func configurar(titulo: String, conteudo: String) -> void:
 	label_titulo.text = titulo
