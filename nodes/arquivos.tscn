@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://chxgfhviwqfeg" path="res://scripts/arquivos.gd" id="1_0uumy"]
 
 [node name="arquivos" type="PanelContainer" unique_id=550057482]
-custom_maximum_size = Vector2(720, 440)
+custom_minimum_size = Vector2(720, 440)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -11,36 +11,73 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_0uumy")
 
-[node name="HBoxContainer2" type="HBoxContainer" parent="." unique_id=162664992]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1937655219]
 layout_mode = 2
 
-[node name="VboxContainer" type="VBoxContainer" parent="HBoxContainer2" unique_id=1774751587]
-custom_minimum_size = Vector2(150, 630)
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=21317276]
+custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 4
+size_flags_vertical = 0
 
-[node name="Notas" type="Button" parent="HBoxContainer2/VboxContainer" unique_id=1288502680]
+[node name="Panel" type="Panel" parent="VBoxContainer/HBoxContainer" unique_id=779645673]
 layout_mode = 2
-text = "Notas"
+size_flags_horizontal = 3
 
-[node name="Lixeira" type="Button" parent="HBoxContainer2/VboxContainer" unique_id=91196278]
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Panel" unique_id=927656545]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Arquivos"
+
+[node name="max" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=1435317687]
 layout_mode = 2
-text = "Lixeira"
+text = "+"
 
-[node name="BoxContainer" type="GridContainer" parent="HBoxContainer2" unique_id=366455282]
-custom_minimum_size = Vector2(545.88, 400)
+[node name="min" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=995103601]
 layout_mode = 2
-size_flags_horizontal = 10
-size_flags_vertical = 8
-theme_override_constants/h_separation = 20
-theme_override_constants/v_separation = 15
-columns = 5
+text = "-"
 
-[node name="x" type="Button" parent="." unique_id=441087509]
+[node name="x" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=441087509]
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
 text = "X"
 
-[connection signal="pressed" from="x" to="." method="_on_x_pressed"]
+[node name="HBoxContainer2" type="HBoxContainer" parent="VBoxContainer" unique_id=162664992]
+layout_mode = 2
+size_flags_vertical = 8
+
+[node name="VboxContainer" type="VBoxContainer" parent="VBoxContainer/HBoxContainer2" unique_id=1774751587]
+custom_minimum_size = Vector2(150, 410)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 8
+
+[node name="Notas" type="Button" parent="VBoxContainer/HBoxContainer2/VboxContainer" unique_id=1288502680]
+layout_mode = 2
+text = "Notas"
+
+[node name="Lixeira" type="Button" parent="VBoxContainer/HBoxContainer2/VboxContainer" unique_id=91196278]
+layout_mode = 2
+text = "Lixeira"
+
+[node name="BoxContainer" type="GridContainer" parent="VBoxContainer/HBoxContainer2" unique_id=366455282]
+custom_minimum_size = Vector2(570, 410)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/h_separation = 20
+theme_override_constants/v_separation = 15
+columns = 5
+
+[connection signal="gui_input" from="VBoxContainer/HBoxContainer/Panel" to="." method="_on_panel_gui_input"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/x" to="." method="_on_x_pressed"]

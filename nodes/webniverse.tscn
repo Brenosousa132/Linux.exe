@@ -6,6 +6,7 @@
 bg_color = Color(0, 0.14509805, 0.1764706, 1)
 
 [node name="Webniverse" type="PanelContainer" unique_id=1300291612]
+custom_minimum_size = Vector2(720, 440)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -15,33 +16,75 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_8bday")
 script = ExtResource("1_sassy")
 
 [node name="janela" type="Control" parent="." unique_id=526382654]
-custom_minimum_size = Vector2(1140, 580)
-custom_maximum_size = Vector2(1140, 600)
+custom_minimum_size = Vector2(720, 370)
+custom_maximum_size = Vector2(-1, 600)
 layout_mode = 2
-size_flags_horizontal = 4
 size_flags_vertical = 8
 
-[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=465506506]
-custom_minimum_size = Vector2(500, 620)
+[node name="VBoxContainer2" type="VBoxContainer" parent="." unique_id=406250361]
+custom_maximum_size = Vector2(-1, 1140)
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer2" unique_id=1479774406]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Panel" type="Panel" parent="VBoxContainer2/HBoxContainer" unique_id=450370296]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="VBoxContainer2/HBoxContainer/Panel" unique_id=288312845]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.5
+offset_top = -11.5
+offset_right = 45.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Webniverse"
+
+[node name="max" type="Button" parent="VBoxContainer2/HBoxContainer" unique_id=1699678874]
+layout_mode = 2
+text = "+"
+
+[node name="min" type="Button" parent="VBoxContainer2/HBoxContainer" unique_id=315602152]
+layout_mode = 2
+text = "-"
+
+[node name="x" type="Button" parent="VBoxContainer2/HBoxContainer" unique_id=1876297096]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "X"
+
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer2" unique_id=465506506]
+custom_minimum_size = Vector2(720, 0)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 8
+size_flags_vertical = 3
 theme_override_constants/separation = 8
 
-[node name="barra_pesquisa" type="LineEdit" parent="VBoxContainer" unique_id=672145682]
-custom_minimum_size = Vector2(900, 0)
+[node name="barra_pesquisa" type="LineEdit" parent="VBoxContainer2/VBoxContainer" unique_id=672145682]
+custom_minimum_size = Vector2(500, 0)
+custom_maximum_size = Vector2(900, -1)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 4
+size_flags_vertical = 8
 placeholder_text = "Pesquise aqui"
 
-[node name="res_possiveis" type="VBoxContainer" parent="VBoxContainer" unique_id=4071331]
+[node name="res_possiveis" type="VBoxContainer" parent="VBoxContainer2/VBoxContainer" unique_id=4071331]
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
 size_flags_horizontal = 4
 size_flags_vertical = 8
 
-[node name="resultado" type="Button" parent="VBoxContainer/res_possiveis" unique_id=904769961]
+[node name="resultado" type="Button" parent="VBoxContainer2/VBoxContainer/res_possiveis" unique_id=904769961]
 visible = false
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
@@ -49,7 +92,7 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "Notícias"
 
-[node name="resultado2" type="Button" parent="VBoxContainer/res_possiveis" unique_id=1908783722]
+[node name="resultado2" type="Button" parent="VBoxContainer2/VBoxContainer/res_possiveis" unique_id=1908783722]
 visible = false
 custom_minimum_size = Vector2(500, 0)
 layout_mode = 2
@@ -57,8 +100,4 @@ size_flags_horizontal = 4
 size_flags_vertical = 0
 text = "Fórum LinuxBR"
 
-[node name="x" type="Button" parent="." unique_id=1876297096]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-text = "X"
+[connection signal="gui_input" from="VBoxContainer2/HBoxContainer/Panel" to="." method="_on_panel_gui_input"]

@@ -5,6 +5,13 @@ extends PanelContainer
 const PROMPT = "[color=green]usuário[color=white]:[color=blue]~[/color]$ "
 var nome_app: String
 var acessado: bool = false
+@onready var x = $VBoxContainer/HBoxContainer/x
+@onready var _max = $VBoxContainer/HBoxContainer/max
+@onready var _min = $VBoxContainer/HBoxContainer/min
+var maximizada: bool = false
+var pos_anterior: Vector2 = Vector2.ONE
+var arrastando:bool = false
+var offest: Vector2 = Vector2.ZERO
 
 # Um dicionário para os aplicativos caso queira abrir via comando
 @onready var apps: Dictionary = {
@@ -38,6 +45,11 @@ var acessado: bool = false
 	vFVJGKHGYUVHTgH GVYJHGBHIUJVG
 	IYGJKHMgVTGfv uhbjgvitghvNVghvGHJVGKYBUJYGVUYHJGYKVHTGHUJBy[/color]"
 }
+
+func _ready() -> void:
+	x.pressed.connect(fechar)
+	_max.pressed.connect(max_janela)
+	_min.pressed.connect(min_janela)
 
 # Caso o usuário tenha digitad e enviado para o terminal
 func mensagem_enviada(_new_text: String) -> void:
@@ -119,9 +131,9 @@ func escrever(texto: String,) -> void:
 	historico.append_text(texto + "\n")
 	mensagem.clear()
 
-func _on_x_terminal_pressed() -> void:
+func fechar() -> void:
 	historico.clear()
-	$".".visible = false
+	self.visible = false
 	
 func escrita_devagar(texto: String, velocidade: float = 0.001) -> void:
 	for letra in texto:
@@ -129,3 +141,31 @@ func escrita_devagar(texto: String, velocidade: float = 0.001) -> void:
 		await get_tree().create_timer(velocidade).timeout
 	historico.text += "\n"
 	
+func max_janela() -> void:
+	if not maximizada:
+		pos_anterior = self.position
+	self.position = Vector2.ZERO
+	self.size = get_viewport_rect().size
+	maximizada = true
+
+func min_janela() -> void:
+	if maximizada:
+		self.size = Vector2(720, 440)
+		position = pos_anterior
+		maximizada = false
+
+
+
+func _on_panel_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.is_pressed():
+		if not maximizada:
+			arrastando = true
+			self.move_to_front()
+			
+			offest = self.global_position - event.global_position
+		
+	if event is InputEventMouseButton and not event.pressed or maximizada:
+		arrastando = false
+		
+	if event is InputEventMouseMotion and arrastando == true:
+		global_position = event.global_position + offest

@@ -170,35 +170,12 @@ text = "Jogos
 [node name="Terminal" parent="." unique_id=1170215228 instance=ExtResource("6_p2wb1")]
 visible = false
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -360.0
 offset_top = -222.5
-offset_right = 360.0
 offset_bottom = 222.5
-
-[node name="X_terminal" type="Button" parent="Terminal" unique_id=343906713]
-custom_maximum_size = Vector2(20, 20)
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-text = "X"
 
 [node name="arquivos" parent="." unique_id=550057482 instance=ExtResource("7_7sgyk")]
 visible = false
 layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -358.0
-offset_top = -220.0
-offset_right = 358.0
-offset_bottom = 220.0
 
 [node name="Chat" parent="." unique_id=1463810932 instance=ExtResource("9_d2m3f")]
 visible = false
@@ -215,6 +192,5 @@ layout_mode = 1
 
 [connection signal="pressed" from="desligar" to="desligar" method="_on_pressed"]
 [connection signal="pressed" from="imagem_png/imagem/X_imagem" to="imagem_png" method="_on_x_pressed"]
-[connection signal="pressed" from="Terminal/X_terminal" to="Terminal" method="_on_x_terminal_pressed"]
 
 [editable path="arquivos"]

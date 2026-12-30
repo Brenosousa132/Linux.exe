@@ -6,6 +6,7 @@
 font_size = 30
 
 [node name="Chat" type="PanelContainer" unique_id=1463810932]
+custom_minimum_size = Vector2(720, 440)
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -15,54 +16,95 @@ size_flags_horizontal = 8
 size_flags_vertical = 4
 script = ExtResource("1_pl0ya")
 
-[node name="hbox" type="HBoxContainer" parent="." unique_id=2120795918]
+[node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1493354894]
 layout_mode = 2
 
-[node name="vbox" type="VBoxContainer" parent="hbox" unique_id=566813894]
-custom_minimum_size = Vector2(200, 620)
+[node name="HBoxContainer" type="HBoxContainer" parent="VBoxContainer" unique_id=1686658526]
+layout_mode = 2
+
+[node name="Panel" type="Panel" parent="VBoxContainer/HBoxContainer" unique_id=133779771]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Label" type="Label" parent="VBoxContainer/HBoxContainer/Panel" unique_id=214825036]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -44.0
+offset_top = -11.5
+offset_right = 44.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Mensagens"
+
+[node name="max" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=703641168]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "+"
+
+[node name="min" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=474017143]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "-"
+
+[node name="x" type="Button" parent="VBoxContainer/HBoxContainer" unique_id=811837256]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+text = "X"
+
+[node name="hbox" type="HBoxContainer" parent="VBoxContainer" unique_id=2120795918]
+custom_minimum_size = Vector2(0, 410)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="vbox" type="VBoxContainer" parent="VBoxContainer/hbox" unique_id=566813894]
+custom_minimum_size = Vector2(200, 410)
 custom_maximum_size = Vector2(-1, 620)
 layout_mode = 2
 size_flags_horizontal = 0
-size_flags_vertical = 4
+size_flags_vertical = 0
 theme_override_constants/separation = 40
 
-[node name="lista_contatos" type="Label" parent="hbox/vbox" unique_id=1085978292]
+[node name="lista_contatos" type="Label" parent="VBoxContainer/hbox/vbox" unique_id=1085978292]
 layout_mode = 2
 size_flags_horizontal = 6
 size_flags_vertical = 0
 text = "Contatos"
 label_settings = SubResource("LabelSettings_n478d")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="hbox/vbox" unique_id=226893637]
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/hbox/vbox" unique_id=226893637]
 layout_mode = 2
-size_flags_horizontal = 4
 theme_override_constants/separation = 10
 
-[node name="amigo" type="Button" parent="hbox/vbox/VBoxContainer" unique_id=797832319]
-layout_mode = 2
-text = "Amigo"
-
-[node name="VBoxContainer" type="VBoxContainer" parent="hbox" unique_id=157223932]
+[node name="amigo" type="Button" parent="VBoxContainer/hbox/vbox/VBoxContainer" unique_id=797832319]
+custom_minimum_size = Vector2(100, 0)
+custom_maximum_size = Vector2(100, -1)
 layout_mode = 2
 size_flags_horizontal = 4
-size_flags_vertical = 4
+text = "Amigo"
 
-[node name="texto_msm" type="RichTextLabel" parent="hbox/VBoxContainer" unique_id=2122314810]
-custom_minimum_size = Vector2(900, 550)
+[node name="VBoxContainer" type="VBoxContainer" parent="VBoxContainer/hbox" unique_id=157223932]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="texto_msm" type="RichTextLabel" parent="VBoxContainer/hbox/VBoxContainer" unique_id=2122314810]
+custom_minimum_size = Vector2(520, 380)
 custom_maximum_size = Vector2(-1, 620)
 layout_mode = 2
-size_flags_horizontal = 6
-size_flags_vertical = 6
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
-[node name="digitando" type="LineEdit" parent="hbox/VBoxContainer" unique_id=38344209]
+[node name="digitando" type="LineEdit" parent="VBoxContainer/hbox/VBoxContainer" unique_id=38344209]
 layout_mode = 2
-size_flags_vertical = 4
+size_flags_vertical = 8
 placeholder_text = "Escreva Sua Mensagem..."
 
-[node name="x" type="Button" parent="." unique_id=811837256]
-layout_mode = 2
-size_flags_horizontal = 8
-size_flags_vertical = 0
-text = "X"
-
-[connection signal="pressed" from="x" to="." method="_on_x_pressed"]
+[connection signal="gui_input" from="VBoxContainer/HBoxContainer/Panel" to="." method="_on_panel_gui_input"]
+[connection signal="pressed" from="VBoxContainer/HBoxContainer/x" to="." method="_on_x_pressed"]
