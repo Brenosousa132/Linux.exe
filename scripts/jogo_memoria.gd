@@ -64,16 +64,23 @@ func conferir_vitoria(imagem1: TextureRect, imagem2: TextureRect) -> void:
 	if imagem1.texture == imagem2.texture:
 		acertos.append(primeiro_btn)
 		acertos.append(segundo_btn)
-		
+		Gerenciador.tocar_som("efeito_correto")
 	else:
 		await get_tree().create_timer(0.8).timeout
 		imagem1.visible = false
 		imagem2.visible = false
 	
 	# Verificamos se o botão foi marcado para cada botão na grade
+	var cont = 0
 	for B in grade.get_children():
 		if not acertos.has(B):
 			B.disabled = false
+		else:
+			cont += 1
+		
+		# Toca uma musiquinha quando todas as cartas são reveladas
+		if cont >= 10:
+			Gerenciador.tocar_som("efeito_vitoria")
 		
 	primeiro_btn = null
 	segundo_btn = null

@@ -15,6 +15,11 @@ run/main_scene="uid://cdx6i8worvk76"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Gerenciador="*uid://deuo53a5q1sa2"
+Sistema="*uid://b8xbsdgvjitph"
+
 [display]
 
 window/size/mode=2

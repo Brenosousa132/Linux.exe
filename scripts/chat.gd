@@ -11,6 +11,7 @@ var pos_anterior: Vector2 = Vector2.ONE
 var arrastando:bool = false
 var offest: Vector2 = Vector2.ZERO
 
+
 func _ready() -> void:
 	btn_amigo.pressed.connect(func(): aparecer_mensagem("amigo"))
 	text_bar.visible = false
@@ -19,11 +20,6 @@ func _ready() -> void:
 	
 	# 1. Conecta o sinal na função nova (uma única vez)
 	text_bar.text_changed.connect(_on_text_bar_changed)
-	
-	# 2. Espera 3 segundos e INICIA a conversa diretamente
-	await get_tree().create_timer(3.0).timeout
-	escrever_mensagem("amigo")
-	
 
 func _on_x_pressed() -> void:
 	texto_msg.clear()
@@ -48,7 +44,11 @@ var a_escrever: Dictionary = {
 	"amigo": [
 		{"autor": "amigo", "texto": "Ei cara, me conta, o que está acontecendo."},
 		{"autor": "eu", "texto": "Não foi nada"},
-		{"autor": "amigo", "texto": "beleza então"}
+		{"autor": "amigo", "texto": "beleza então"},
+		{"autor": "acabou"},
+		
+		{"autor": "eu", "texto": "Ei cara, preciso de sua ajuda"},
+		{"autor": "amigo", "texto": "O que foi mano"}
 	]
 }
 
@@ -64,33 +64,41 @@ func aparecer_mensagem(nome_contato: String) -> void:
 func escrever_mensagem(contato: String) -> void:
 	if not a_escrever.has(contato):
 		a_escrever[contato] = []
-	for msg in a_escrever[contato]:
+	
+	# Troquei 'for' pelo 'while', para usar o pop_front() que diminui a lista
+	while not a_escrever[contato].is_empty():
+		# Já tira o primeiro item da fila aqui em cima
+		var msg: Dictionary = a_escrever[contato].pop_front()
+		
+		# 1. Checa o marcador de pausa ANTES de tentar ler msg["texto"]
+		if msg["autor"] == "acabou":
+			return
+		
+		# 2. Lógica de quem está falando
 		if msg["autor"] == "eu":
-			# 1. Define qual frase o jogador tem que digitar agora
 			frase_atual = msg["texto"]
 			text_bar.text = ""
 			text_bar.editable = true
 			
-			# 2. Fica preso aqui até o jogador apertar Enter COM a frase completa
 			while true:
 				await text_bar.text_submitted
 				if text_bar.text.length() >= frase_atual.length():
 					break
 			
-			# 3. Limpa a barra depois que ele enviou
 			frase_atual = ""
 			text_bar.text = ""
 			text_bar.editable = false
 		else:
-			# Pequena pausa para simular o amigo respondendo
 			await get_tree().create_timer(1.2).timeout
-			
+		
+		# 3. Adiciona no histórico e atualiza a tela
 		var nova_msg: Dictionary = {
 			"autor": msg["autor"],
 			"texto": msg["texto"]
 		}
 		mensagem[contato].append(nova_msg)
 		aparecer_mensagem(contato)
+
 
 func _on_text_bar_changed(novo_texto: String) -> void:
 	if frase_atual == "":

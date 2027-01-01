@@ -19,7 +19,6 @@ historico = NodePath("VBoxContainer/historico")
 mensagem = NodePath("VBoxContainer/mensagem")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1502240037]
-z_index = 1
 custom_minimum_size = Vector2(720, 440)
 layout_mode = 2
 

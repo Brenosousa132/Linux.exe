@@ -72,8 +72,7 @@ func pesquisar(link: String):
 		var pagina_erro = sites["erro404"].instantiate()
 		janela.add_child(pagina_erro)
 	bar_pesq.clear()
-	
-	
+
 func fechar_aba() -> void:
 	bar_pesq.clear()
 	if janela.get_children() != null:
@@ -93,9 +92,6 @@ func min_janela() -> void:
 		self.size = Vector2(720, 440)
 		position = pos_anterior
 		maximizada = false
-
-
-
 
 func _on_panel_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.is_pressed():
